@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """
-Apply slash-menu Chinese translations to a grok-build source tree.
+Apply Chinese UI string literals to a grok-build source tree.
 
-Only rewrites exact string literals under:
-  crates/codegen/xai-grok-pager/src/slash/commands/
+Default map: translations_ui.json (full UI). Falls back to translations.json.
 
-Command names (/compact, /help, ...) stay English.
+Scope (path prefixes only):
+  - xai-grok-pager (TUI)
+  - xai-grok-pager-render
+  - xai-grok-workspace permission prompts
+  - acp_types category labels
+
+Does NOT rename slash command tokens (/compact stays /compact).
 """
 from __future__ import annotations
 
@@ -14,11 +19,25 @@ import json
 import sys
 from pathlib import Path
 
+DEFAULT_GLOBS = [
+    "crates/codegen/xai-grok-pager/src/**/*.rs",
+    "crates/codegen/xai-grok-pager-render/src/**/*.rs",
+    "crates/codegen/xai-grok-workspace/src/permission/**/*.rs",
+    "crates/codegen/xai-grok-shell/src/session/acp_types.rs",
+]
+
+# Skip test code to avoid brittle English asserts (optional include via flag)
+SKIP_PARTS = (
+    "/tests/",
+    "\\tests\\",
+    "_tests.rs",
+    "/test_",
+    "\\test_",
+)
+
 
 def replace_literals(text: str, mapping: dict[str, str]) -> tuple[str, int]:
-    """Replace "EN" with "ZH" for exact map keys (longest first)."""
     count = 0
-    # Longest first to avoid partial overlaps
     for en in sorted(mapping.keys(), key=len, reverse=True):
         zh = mapping[en]
         if not en or en == zh:
@@ -50,49 +69,66 @@ strip = "symbols"
     return True
 
 
+def iter_targets(root: Path, include_tests: bool) -> list[Path]:
+    files: list[Path] = []
+    for pattern in DEFAULT_GLOBS:
+        files.extend(root.glob(pattern))
+    out = []
+    for p in files:
+        if not p.is_file():
+            continue
+        s = str(p)
+        if not include_tests and any(x in s for x in SKIP_PARTS):
+            continue
+        out.append(p)
+    return sorted(set(out))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument(
-        "--root",
-        type=Path,
-        required=True,
-        help="Path to grok-build checkout root",
-    )
+    ap.add_argument("--root", type=Path, required=True)
     ap.add_argument(
         "--map",
         type=Path,
-        default=Path(__file__).with_name("translations.json"),
+        default=None,
+        help="translations_ui.json (preferred) or translations.json",
     )
+    ap.add_argument("--include-tests", action="store_true")
     args = ap.parse_args()
     root: Path = args.root
-    data = json.loads(args.map.read_text(encoding="utf-8"))
-    mapping: dict[str, str] = {}
-    mapping.update(data.get("placeholders") or {})
-    mapping.update(data.get("descriptions") or {})
 
-    cmd_dir = root / "crates/codegen/xai-grok-pager/src/slash/commands"
-    if not cmd_dir.is_dir():
-        print(f"ERROR: missing {cmd_dir}", file=sys.stderr)
+    map_path = args.map
+    if map_path is None:
+        cand = Path(__file__).with_name("translations_ui.json")
+        map_path = cand if cand.exists() else Path(__file__).with_name("translations.json")
+
+    data = json.loads(map_path.read_text(encoding="utf-8"))
+    mapping: dict[str, str] = dict(data.get("descriptions") or {})
+    # optional nested placeholders (slash map format)
+    mapping.update(data.get("placeholders") or {})
+
+    if not mapping:
+        print("ERROR: empty mapping", file=sys.stderr)
         return 1
 
     total = 0
     files_touched = 0
-    for path in sorted(cmd_dir.rglob("*.rs")):
+    for path in iter_targets(root, args.include_tests):
         text = path.read_text(encoding="utf-8")
         new, n = replace_literals(text, mapping)
         if n:
             path.write_text(new, encoding="utf-8")
             files_touched += 1
             total += n
-            print(f"  {path.relative_to(root)}: {n} replacement(s)")
+            print(f"  {path.relative_to(root)}: {n}")
 
     cargo = root / "Cargo.toml"
     if cargo.is_file() and ensure_release_win(cargo):
         print("  Cargo.toml: added [profile.release-win]")
 
-    print(f"Done: {total} string replacements in {files_touched} files")
+    print(f"Done: {total} replacements in {files_touched} files (map={map_path.name})")
     if total == 0:
-        print("WARNING: zero replacements — map may be stale vs this source tip")
+        print("WARNING: zero replacements", file=sys.stderr)
         return 2
     return 0
 

@@ -1,7 +1,8 @@
-# Build Windows Grok TUI with Chinese slash-menu descriptions only.
-# Upstream: xai-org/grok-build (Apache-2.0). Does not change command names.
+# Build Windows Grok TUI with full Chinese UI copy.
+# Keep slash command tokens English (/compact, /help, ...).
+# Upstream: xai-org/grok-build (Apache-2.0).
 
-name: Build Windows slash-zh
+name: Build Windows UI-zh
 
 on:
   workflow_dispatch:
@@ -13,7 +14,9 @@ on:
   push:
     branches: [main]
     paths:
+      - "translations_ui.json"
       - "translations.json"
+      - "community_ui_map.json"
       - "apply_translations.py"
       - ".github/workflows/build-windows.yml"
 
@@ -22,14 +25,14 @@ permissions:
 
 jobs:
   windows:
-    name: windows-slash-zh
+    name: windows-ui-zh
     runs-on: windows-latest
     timeout-minutes: 180
     steps:
       - name: Checkout this repo (maps + apply script)
         uses: actions/checkout@v4
         with:
-          path: slash-zh
+          path: ui-zh
 
       - name: Checkout upstream grok-build
         uses: actions/checkout@v4
@@ -50,11 +53,11 @@ jobs:
           "UPSTREAM_SHORT=$short" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "upstream=$sha"
 
-      - name: Apply slash-zh translations
+      - name: Apply full UI-zh translations
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          python slash-zh/apply_translations.py --root grok-build --map slash-zh/translations.json
+          python ui-zh/apply_translations.py --root grok-build --map ui-zh/translations_ui.json
 
       - name: Install protoc (Windows zip)
         shell: pwsh
@@ -83,7 +86,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: "grok-build -> target"
-          shared-key: grok-slash-zh-win-v1
+          shared-key: grok-ui-zh-win-v2
           cache-on-failure: true
 
       - name: Release build (pager bin)
@@ -121,11 +124,11 @@ jobs:
           }
           Copy-Item $src dist/grok-app.exe
           Copy-Item $src dist/xai-grok-pager.exe
-          Copy-Item slash-zh/translations.json dist/translations.json
+          Copy-Item ui-zh/translations_ui.json dist/translations_ui.json
           @(
             "upstream_sha=$env:UPSTREAM_SHA"
             "upstream_short=$env:UPSTREAM_SHORT"
-            "scope=slash-menu-zh-only"
+            "scope=full-ui-zh-keep-command-tokens-en"
             "built_at=$(Get-Date -Format o)"
           ) | Set-Content dist/BUILD_INFO.txt -Encoding utf8
           Get-FileHash dist/grok-app.exe -Algorithm SHA256 | Format-List
@@ -134,7 +137,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: grok-slash-zh-windows-amd64-${{ env.UPSTREAM_SHORT }}
+          name: grok-ui-zh-windows-amd64-${{ env.UPSTREAM_SHORT }}
           path: dist/*
           if-no-files-found: error
           retention-days: 30
