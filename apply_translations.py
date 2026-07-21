@@ -36,11 +36,45 @@ SKIP_PARTS = (
 )
 
 
+def _format_placeholders(s: str) -> set[str]:
+    import re
+
+    # Ignore Rust unicode escapes \u{....}
+    s = re.sub(r"\\u\{[0-9a-fA-F]+\}", "", s)
+    out: set[str] = set()
+    i = 0
+    while i < len(s):
+        if s[i] == "{":
+            if i + 1 < len(s) and s[i + 1] == "{":
+                i += 2
+                continue
+            j = s.find("}", i + 1)
+            if j < 0:
+                break
+            name = s[i + 1 : j].split(":")[0].strip()
+            if re.fullmatch(r"[0-9a-fA-F]{2,6}", name or ""):
+                i = j + 1
+                continue
+            out.add(name if name else "{}")
+            i = j + 1
+        else:
+            i += 1
+    return out
+
 def replace_literals(text: str, mapping: dict[str, str]) -> tuple[str, int]:
     count = 0
+    skipped = 0
     for en in sorted(mapping.keys(), key=len, reverse=True):
         zh = mapping[en]
         if not en or en == zh:
+            continue
+        # Refuse replacements that change format!/write! placeholder sets
+        # (e.g. introducing {SEP} when no SEP is in scope).
+        if _format_placeholders(en) != _format_placeholders(zh):
+            skipped += 1
+            continue
+        if "{SEP}" in zh and "{SEP}" not in en:
+            skipped += 1
             continue
         needle = f'"{en}"'
         repl = f'"{zh}"'
@@ -48,6 +82,8 @@ def replace_literals(text: str, mapping: dict[str, str]) -> tuple[str, int]:
         if n:
             text = text.replace(needle, repl)
             count += n
+    if skipped:
+        print(f"  (skipped {skipped} unsafe format mappings)")
     return text, count
 
 
