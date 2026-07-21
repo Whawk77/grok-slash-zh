@@ -18,6 +18,7 @@ on:
       - "translations.json"
       - "community_ui_map.json"
       - "apply_translations.py"
+      - "apply_windows_build_fix.py"
       - ".github/workflows/build-windows.yml"
 
 permissions:
@@ -58,6 +59,12 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           python ui-zh/apply_translations.py --root grok-build --map ui-zh/translations_ui.json
+
+      - name: Windows protoc build fix (/dev/stdout)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python ui-zh/apply_windows_build_fix.py --root grok-build
 
       - name: Install protoc (Windows zip)
         shell: pwsh
