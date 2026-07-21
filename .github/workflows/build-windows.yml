@@ -1,0 +1,140 @@
+# Build Windows Grok TUI with Chinese slash-menu descriptions only.
+# Upstream: xai-org/grok-build (Apache-2.0). Does not change command names.
+
+name: Build Windows slash-zh
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "xai-org/grok-build ref (branch/tag/sha)"
+        required: true
+        default: "main"
+  push:
+    branches: [main]
+    paths:
+      - "translations.json"
+      - "apply_translations.py"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: windows-slash-zh
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout this repo (maps + apply script)
+        uses: actions/checkout@v4
+        with:
+          path: slash-zh
+
+      - name: Checkout upstream grok-build
+        uses: actions/checkout@v4
+        with:
+          repository: xai-org/grok-build
+          ref: ${{ github.event.inputs.upstream_ref || 'main' }}
+          path: grok-build
+
+      - name: Record upstream tip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Push-Location grok-build
+          $sha = (git rev-parse HEAD)
+          $short = (git rev-parse --short HEAD)
+          Pop-Location
+          "UPSTREAM_SHA=$sha" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "UPSTREAM_SHORT=$short" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "upstream=$sha"
+
+      - name: Apply slash-zh translations
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python slash-zh/apply_translations.py --root grok-build --map slash-zh/translations.json
+
+      - name: Install protoc (Windows zip)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ver = "29.3"
+          $zip = "protoc-$ver-win64.zip"
+          $url = "https://github.com/protocolbuffers/protobuf/releases/download/v$ver/$zip"
+          $dest = Join-Path $env:RUNNER_TEMP "protoc"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          $zipPath = Join-Path $env:RUNNER_TEMP $zip
+          Invoke-WebRequest -Uri $url -OutFile $zipPath
+          Expand-Archive -Path $zipPath -DestinationPath $dest -Force
+          $exe = Join-Path $dest "bin\protoc.exe"
+          if (-not (Test-Path $exe)) { throw "protoc.exe missing after extract" }
+          & $exe --version
+          "PROTOC=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "PATH=$dest\bin;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.92.0"
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "grok-build -> target"
+          shared-key: grok-slash-zh-win-v1
+          cache-on-failure: true
+
+      - name: Release build (pager bin)
+        working-directory: grok-build
+        shell: pwsh
+        env:
+          RUSTFLAGS: "-C debuginfo=0 -C strip=symbols -C link-arg=/DEBUG:NONE"
+        run: |
+          $ErrorActionPreference = "Stop"
+          Write-Host "PROTOC=$env:PROTOC"
+          if (-not $env:PROTOC -or -not (Test-Path $env:PROTOC)) {
+            throw "PROTOC not set to a real protoc.exe"
+          }
+          if (Test-Path "bin/protoc") {
+            Rename-Item "bin/protoc" "protoc.dotslash.bak"
+          }
+          try {
+            cargo build -p xai-grok-pager-bin --profile release-win
+          } finally {
+            if (Test-Path "bin/protoc.dotslash.bak") {
+              Rename-Item "bin/protoc.dotslash.bak" "protoc"
+            }
+          }
+
+      - name: Stage artifact
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $src = "grok-build/target/release-win/xai-grok-pager.exe"
+          if (-not (Test-Path $src)) {
+            Get-ChildItem grok-build/target -Recurse -Filter xai-grok-pager.exe -ErrorAction SilentlyContinue |
+              Select-Object FullName, Length
+            throw "missing $src"
+          }
+          Copy-Item $src dist/grok-app.exe
+          Copy-Item $src dist/xai-grok-pager.exe
+          Copy-Item slash-zh/translations.json dist/translations.json
+          @(
+            "upstream_sha=$env:UPSTREAM_SHA"
+            "upstream_short=$env:UPSTREAM_SHORT"
+            "scope=slash-menu-zh-only"
+            "built_at=$(Get-Date -Format o)"
+          ) | Set-Content dist/BUILD_INFO.txt -Encoding utf8
+          Get-FileHash dist/grok-app.exe -Algorithm SHA256 | Format-List
+          Get-Item dist/* | Format-Table Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grok-slash-zh-windows-amd64-${{ env.UPSTREAM_SHORT }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

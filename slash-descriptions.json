@@ -1,0 +1,569 @@
+[
+  {
+    "file": "always_approve.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/always_approve.rs",
+    "name": "always-approve",
+    "en": "Toggle always-approve mode (skip all permission prompts)",
+    "zh_community": "切换始终批准模式（跳过所有权限确认）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "announcements.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/announcements.rs",
+    "name": "announcements",
+    "en": "Show or hide announcements",
+    "zh_community": "显示或隐藏公告",
+    "en_placeholder": "hide|show",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "auto.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/auto.rs",
+    "name": "auto",
+    "en": "Toggle auto mode (classifier approves safe tools)",
+    "zh_community": "切换自动模式（分类器批准安全工具）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "btw.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/btw.rs",
+    "name": "btw",
+    "en": "Ask a side question without interrupting",
+    "zh_community": "旁问一句，不打断当前回合",
+    "en_placeholder": "<question>",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "cd.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/cd.rs",
+    "name": "cd",
+    "en": "Change the working directory for new agents",
+    "zh_community": "更改新代理的工作目录",
+    "en_placeholder": "path",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "compact.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/compact.rs",
+    "name": "compact",
+    "en": "Compact conversation history",
+    "zh_community": "压缩对话历史",
+    "en_placeholder": "compaction instructions",
+    "zh_community_placeholder": "[压缩说明]"
+  },
+  {
+    "file": "compact_mode.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/compact_mode.rs",
+    "name": "compact-mode",
+    "en": "Toggle compact UI (less padding, more content)",
+    "zh_community": "切换紧凑界面（更少边距、更多内容）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "config_agents.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/config_agents.rs",
+    "name": "config-agents",
+    "en": "Manage agent definitions",
+    "zh_community": "管理代理定义",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "context.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/context.rs",
+    "name": "context",
+    "en": "View context usage",
+    "zh_community": "查看上下文占用",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "copy.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/copy.rs",
+    "name": "copy",
+    "en": "Copy last response to clipboard or file (/copy [N] [file])",
+    "zh_community": "复制最近一条回复到剪贴板（/copy N 复制第 N 条）",
+    "en_placeholder": "[N] [file]",
+    "zh_community_placeholder": "[N]"
+  },
+  {
+    "file": "dashboard.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/dashboard.rs",
+    "name": "dashboard",
+    "en": "Open the Agent Dashboard — a fullscreen overview of every running session",
+    "zh_community": "打开代理仪表盘 — 全屏查看所有运行中的会话",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "debug.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/debug.rs",
+    "name": "debug",
+    "en": "Toggle debug overlays",
+    "zh_community": "切换调试叠加层",
+    "en_placeholder": "scroll | fps | log",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "docs.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/docs.rs",
+    "name": "docs",
+    "en": "Open How-to Guides or online Build docs",
+    "zh_community": "打开操作指南或在线 Build 文档",
+    "en_placeholder": "[web|title]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "effort.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/effort.rs",
+    "name": "effort",
+    "en": "Set reasoning effort for the current model",
+    "zh_community": "设置当前模型的推理强度",
+    "en_placeholder": "<level>",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "effort_levels.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/effort_levels.rs",
+    "name": "effort_levels",
+    "en": "",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "exit.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/exit.rs",
+    "name": "quit",
+    "en": "Quit the application",
+    "zh_community": "退出应用",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "expand.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/expand.rs",
+    "name": "expand",
+    "en": "Re-print the last collapsed block, fully expanded (minimal mode)",
+    "zh_community": "重新完整展开上一个折叠块（精简模式）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "export.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/export.rs",
+    "name": "export",
+    "en": "Export the current conversation to a file or clipboard",
+    "zh_community": "导出当前对话到文件或剪贴板",
+    "en_placeholder": "[filename]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "feedback.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/feedback.rs",
+    "name": "feedback",
+    "en": "Send feedback about the current session",
+    "zh_community": "发送关于当前会话的反馈",
+    "en_placeholder": "[feedback text]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "find.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/find.rs",
+    "name": "find",
+    "en": "Search the conversation scrollback",
+    "zh_community": "搜索对话回滚内容",
+    "en_placeholder": "[text]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "fork.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/fork.rs",
+    "name": "fork",
+    "en": "Branch the current session into a peer agent",
+    "zh_community": "将当前会话分支为对等代理",
+    "en_placeholder": "[directive]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "gboom.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/gboom.rs",
+    "name": "gboom",
+    "en": "",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "help.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/help.rs",
+    "name": "help",
+    "en": "Browse commands and keyboard shortcuts",
+    "zh_community": "浏览命令与键盘快捷键",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "history.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/history.rs",
+    "name": "history",
+    "en": "Search prompt history",
+    "zh_community": "搜索输入历史",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "home.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/home.rs",
+    "name": "home",
+    "en": "Return to the welcome screen",
+    "zh_community": "返回欢迎页",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "imagine.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/imagine.rs",
+    "name": "imagine",
+    "en": "Generate an image from a text description",
+    "zh_community": "根据文字描述生成图片",
+    "en_placeholder": "description of the image to generate",
+    "zh_community_placeholder": "图片描述"
+  },
+  {
+    "file": "imagine_video.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/imagine_video.rs",
+    "name": "imagine_video",
+    "en": "Generate a video from a text description",
+    "zh_community": "根据文字描述生成视频",
+    "en_placeholder": "description of the video to generate",
+    "zh_community_placeholder": "视频描述"
+  },
+  {
+    "file": "import_claude.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/import_claude.rs",
+    "name": "import-claude",
+    "en": "Open the Claude settings import modal",
+    "zh_community": "打开 Claude 设置导入窗口",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "jump.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/jump.rs",
+    "name": "jump",
+    "en": "Jump to a turn in the conversation",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "login.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/login.rs",
+    "name": "login",
+    "en": "Log in or re-authenticate with your account",
+    "zh_community": "登录或重新认证账号",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "logout.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/logout.rs",
+    "name": "logout",
+    "en": "Log out and return to the login screen",
+    "zh_community": "登出并返回登录页",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "loop_cmd.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/loop_cmd.rs",
+    "name": "loop",
+    "en": "Run a prompt on a recurring interval",
+    "zh_community": "",
+    "en_placeholder": "[interval] <prompt>",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "mcps.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/mcps.rs",
+    "name": "mcps",
+    "en": "Show MCP server status",
+    "zh_community": "显示 MCP 服务器状态",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "model.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/model.rs",
+    "name": "model",
+    "en": "Switch the active model",
+    "zh_community": "切换当前模型",
+    "en_placeholder": "<model> [effort]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "multiline.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/multiline.rs",
+    "name": "multiline",
+    "en": "Toggle multiline input mode (swap Enter and Shift+Enter)",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "new.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/new.rs",
+    "name": "new",
+    "en": "Start a new session",
+    "zh_community": "开始新会话",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "personas.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/personas.rs",
+    "name": "personas",
+    "en": "Manage personas (create, edit, delete)",
+    "zh_community": "管理角色（创建、编辑、删除）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "plan.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/plan.rs",
+    "name": "plan",
+    "en": "Enter plan mode",
+    "zh_community": "进入计划模式",
+    "en_placeholder": "[description]",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "plugin.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/plugin.rs",
+    "name": "hooks",
+    "en": "View hooks",
+    "zh_community": "查看钩子",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "privacy.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/privacy.rs",
+    "name": "privacy",
+    "en": "Show or toggle privacy & data retention status",
+    "zh_community": "查看或切换隐私与数据保留状态",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "queue.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/queue.rs",
+    "name": "queue",
+    "en": "List the prompts queued behind the running turn",
+    "zh_community": "列出当前回合后排队的提示",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "recap.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/recap.rs",
+    "name": "recap",
+    "en": "Summarize the session so far",
+    "zh_community": "总结目前会话",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "release_notes.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/release_notes.rs",
+    "name": "release-notes",
+    "en": "View release notes for the current version",
+    "zh_community": "查看当前版本更新说明",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "remember.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/remember.rs",
+    "name": "remember",
+    "en": "",
+    "zh_community": "保存一条记忆",
+    "en_placeholder": "",
+    "zh_community_placeholder": "[memory note text]"
+  },
+  {
+    "file": "rename.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/rename.rs",
+    "name": "rename",
+    "en": "Rename the current session",
+    "zh_community": "重命名当前会话",
+    "en_placeholder": "<title>",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "resume.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/resume.rs",
+    "name": "resume",
+    "en": "Resume a previous session",
+    "zh_community": "恢复历史会话",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "rewind.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/rewind.rs",
+    "name": "rewind",
+    "en": "Rewind to a previous turn",
+    "zh_community": "回退到之前的回合",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "screen_mode_switch.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/screen_mode_switch.rs",
+    "name": "screen_mode_switch",
+    "en": "",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "scroll_debug.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/scroll_debug.rs",
+    "name": "scroll-debug",
+    "en": "",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "session_info.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/session_info.rs",
+    "name": "session-info",
+    "en": "Show session info",
+    "zh_community": "显示会话信息",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "settings_cmd.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/settings_cmd.rs",
+    "name": "settings",
+    "en": "Open the settings modal",
+    "zh_community": "打开设置",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "share.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/share.rs",
+    "name": "share",
+    "en": "Share this session via URL",
+    "zh_community": "通过 URL 分享本会话",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "tasks.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/tasks.rs",
+    "name": "tasks",
+    "en": "List background tasks, subagents, and scheduled tasks",
+    "zh_community": "列出后台任务、子代理与定时任务",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "terminal_setup.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/terminal_setup.rs",
+    "name": "terminal-setup",
+    "en": "Check terminal, color, and clipboard setup",
+    "zh_community": "检查终端、颜色与剪贴板设置",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "theme.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/theme.rs",
+    "name": "theme",
+    "en": "Switch the color theme",
+    "zh_community": "切换配色主题",
+    "en_placeholder": "<theme>",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "timeline.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/timeline.rs",
+    "name": "timeline",
+    "en": "Toggle the timeline sidebar",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "timestamps.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/timestamps.rs",
+    "name": "timestamps",
+    "en": "Toggle message timestamps on/off",
+    "zh_community": "开关消息时间戳",
+    "en_placeholder": "on/off",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "toggle_mouse_reporting.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/toggle_mouse_reporting.rs",
+    "name": "toggle-mouse-reporting",
+    "en": "Toggle terminal mouse reporting (native click-drag copy/paste)",
+    "zh_community": "切换终端鼠标上报（原生拖选复制粘贴）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "transcript.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/transcript.rs",
+    "name": "transcript",
+    "en": "View the full conversation transcript in your pager ($PAGER)",
+    "zh_community": "在系统分页器中查看完整对话记录",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "usage.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/usage.rs",
+    "name": "usage",
+    "en": "View credit usage or manage billing",
+    "zh_community": "查看额度或管理账单",
+    "en_placeholder": "show | manage",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "view_plan.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/view_plan.rs",
+    "name": "view-plan",
+    "en": "View the current plan",
+    "zh_community": "查看当前计划",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "vim_mode.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/vim_mode.rs",
+    "name": "vim-mode",
+    "en": "Toggle vim-style scrollback keybindings (j/k, h/l, g/G, y/Y, …)",
+    "zh_community": "切换 vim 风格回滚快捷键（j/k、h/l、g/G、y/Y…）",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  },
+  {
+    "file": "voice.rs",
+    "path": "crates/codegen/xai-grok-pager/src/slash/commands/voice.rs",
+    "name": "voice",
+    "en": "",
+    "zh_community": "",
+    "en_placeholder": "",
+    "zh_community_placeholder": ""
+  }
+]
