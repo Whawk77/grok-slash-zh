@@ -13,6 +13,8 @@
 上游：[xai-org/grok-build](https://github.com/xai-org/grok-build)（Apache-2.0）  
 译文来源：社区 [gzy3894-png/grok-build `ui-zh`](https://github.com/gzy3894-png/grok-build/tree/ui-zh) 抽取 + 斜杠表补全，再应用到**当前官方 main**。
 
+当前手工增量已对齐上游 `500129c`（2026-07-29），覆盖新版工作流、教程、诊断、隐私、语音与设置界面。构建仍默认跟随最新官方 `main`。
+
 ## 原则
 
 | 保持英文 | 改成中文 |
@@ -45,7 +47,9 @@ Copy-Item .\grok-app.exe $env:USERPROFILE\.grok\bin\grok.exe -Force
 ```powershell
 # 从社区 diff 重抽映射
 python extract_community_map.py
+python build_translations.py
 python merge_ui_translations.py
+python fix_translations_map.py
 
 # 应用到本地 grok-build 源码树
 python apply_translations.py --root D:\path\to\grok-build --map translations_ui.json
@@ -56,6 +60,7 @@ python apply_translations.py --root D:\path\to\grok-build --map translations_ui.
 | `translations_ui.json` | **全量 UI** 英→中（构建用） |
 | `community_ui_map.json` | 社区 ui-zh 抽取结果 |
 | `translations.json` | 斜杠菜单精校层 |
+| `translations_current.json` | 当前官方 main 的手工增量层 |
 | `apply_translations.py` | 在上游源码中精确替换字符串 |
 
 ## 已知限制
