@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge community full-UI map + slash-only map into translations_ui.json."""
+"""Merge community, slash, and current-upstream overlays."""
 from __future__ import annotations
 
 import json
@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 def main() -> None:
     community = json.loads((ROOT / "community_ui_map.json").read_text(encoding="utf-8"))
     slash = json.loads((ROOT / "translations.json").read_text(encoding="utf-8"))
+    current = json.loads((ROOT / "translations_current.json").read_text(encoding="utf-8"))
 
     desc: dict[str, str] = {}
     # community first
@@ -23,6 +24,9 @@ def main() -> None:
         desc[k] = v
     for k, v in (slash.get("placeholders") or {}).items():
         desc[k] = v
+    # Current-upstream manual copy wins over both older sources.
+    for k, v in (current.get("descriptions") or {}).items():
+        desc[k] = v
 
     out = {
         "version": 2,
@@ -34,6 +38,7 @@ def main() -> None:
         "source": {
             "community": community.get("source"),
             "slash_overlay": "translations.json",
+            "current_overlay": current.get("upstream_baseline"),
         },
         "descriptions": dict(
             sorted(desc.items(), key=lambda kv: (-len(kv[0]), kv[0]))

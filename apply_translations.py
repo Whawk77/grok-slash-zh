@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -31,14 +32,15 @@ SKIP_PARTS = (
     "/tests/",
     "\\tests\\",
     "_tests.rs",
+    "_test.rs",
     "/test_",
     "\\test_",
 )
 
+RUST_STRING_RE = re.compile(r'"(?:\\(?:\r?\n[ \t]*|.)|[^"\\])*"', re.DOTALL)
+
 
 def _format_placeholders(s: str) -> set[str]:
-    import re
-
     # Ignore Rust unicode escapes \u{....}
     s = re.sub(r"\\u\{[0-9a-fA-F]+\}", "", s)
     out: set[str] = set()
@@ -61,11 +63,23 @@ def _format_placeholders(s: str) -> set[str]:
             i += 1
     return out
 
+
+def _logical_literal(s: str) -> str:
+    """Normalize Rust continuation and literal newlines for map lookup."""
+    s = re.sub(r"\\\r?\n[ \t]*", "", s)
+    return s.replace("\r\n", r"\n").replace("\n", r"\n").replace("\r", r"\r")
+
+
+def _rust_literal_content(s: str) -> str:
+    """Keep generated Rust literals single-line and source-stable."""
+    return s.replace("\r\n", r"\n").replace("\n", r"\n").replace("\r", r"\r")
+
+
 def replace_literals(text: str, mapping: dict[str, str]) -> tuple[str, int]:
     count = 0
     skipped = 0
-    for en in sorted(mapping.keys(), key=len, reverse=True):
-        zh = mapping[en]
+    safe: dict[str, str] = {}
+    for en, zh in mapping.items():
         if not en or en == zh:
             continue
         # Refuse replacements that change format!/write! placeholder sets
@@ -76,12 +90,23 @@ def replace_literals(text: str, mapping: dict[str, str]) -> tuple[str, int]:
         if "{SEP}" in zh and "{SEP}" not in en:
             skipped += 1
             continue
-        needle = f'"{en}"'
-        repl = f'"{zh}"'
-        n = text.count(needle)
-        if n:
-            text = text.replace(needle, repl)
-            count += n
+        logical = _logical_literal(en)
+        previous = safe.get(logical)
+        if previous is not None and previous != zh:
+            skipped += 1
+            continue
+        safe[logical] = zh
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal count
+        raw = match.group(0)[1:-1]
+        zh = safe.get(_logical_literal(raw))
+        if zh is None:
+            return match.group(0)
+        count += 1
+        return f'"{_rust_literal_content(zh)}"'
+
+    text = RUST_STRING_RE.sub(replace, text)
     if skipped:
         print(f"  (skipped {skipped} unsafe format mappings)")
     return text, count
@@ -101,7 +126,7 @@ codegen-units = 16
 debug = 0
 strip = "symbols"
 """
-    cargo_toml.write_text(raw.rstrip() + block + "\n", encoding="utf-8")
+    cargo_toml.write_text(raw.rstrip() + block.rstrip() + "\n", encoding="utf-8")
     return True
 
 
@@ -114,6 +139,8 @@ def iter_targets(root: Path, include_tests: bool) -> list[Path]:
         if not p.is_file():
             continue
         s = str(p)
+        if not include_tests and p.name == "tests.rs":
+            continue
         if not include_tests and any(x in s for x in SKIP_PARTS):
             continue
         out.append(p)
